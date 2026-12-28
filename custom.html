@@ -9,13 +9,14 @@
 <title>Custom 3D design and printing services, laser cutting and engraving | Ezforge</title>
 <meta name="description" content="Custom 3D modelling, personalised products, corporate gifts, product design and printing from your own 3D files, plus CO₂ and fiber laser cutting and engraving. Ezforge, Malaysia.">
 <meta name="theme-color" content="#05060d">
-  <script type="module" crossorigin src="/ezforge3d/assets/custom-DSA-FDy1.js"></script>
+  <script type="module" crossorigin src="/ezforge3d/assets/custom-DqEZzS3k.js"></script>
   <link rel="modulepreload" crossorigin href="/ezforge3d/assets/shell-BakgXINs.js">
-  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/studio-DPrXjJqX.js">
-  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/GLTFLoader-WxmA956L.js">
-  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/kit-ChYzMtU-.js">
-  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/division-QFmkG1JM.js">
-  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/products-DByBUPUQ.js">
+  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/studio-DqbqGdNA.js">
+  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/GLTFLoader-DqCdVlmd.js">
+  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/kit-bJve64yH.js">
+  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/division-zL3TykCE.js">
+  <link rel="modulepreload" crossorigin href="/ezforge3d/assets/products-BlzrCqDD.js">
   <link rel="modulepreload" crossorigin href="/ezforge3d/assets/pages-glyphs-6RDmpQ3q.js">
   <link rel="modulepreload" crossorigin href="/ezforge3d/assets/pages-laser-6cmoVJ3Z.js">
   <link rel="modulepreload" crossorigin href="/ezforge3d/assets/preload-helper-lelURG2r.js">
@@ -37,7 +38,9 @@ const L=window.__ld={opened:new Promise(r=>go=r),get on(){return !open},wait(x,s
 const F=window.fetch.bind(window),want=(D.body.dataset.load||'').split(' ').filter(Boolean).map(x=>{const s=x[0]==='+',[u,n]=x.slice(s?1:0).split(':');return{u,n:+n||1,s,got:0}}),mine={},bulk=[];
 const get=f=>F(f.u).then(async r=>{if(!r.ok||!r.body)throw 0;const c=[],R=r.body.getReader();for(;;){const{done,value}=await R.read();if(done)break;c.push(value);f.got=Math.min(f.n,f.got+value.length)}f.got=f.n;return new Blob(c)});
 const first=want.filter(f=>!f.s).map(f=>mine[f.u]=get(f)),gate=Promise.allSettled(first);
-for(const f of want)if(f.s)mine[f.u]=gate.then(()=>get(f));
+/* the soft ones three at a time, in the order of the list, so that what comes first on the page has the line to itself */
+let busy=0;const queue=[],next=()=>{while(busy<3&&queue.length){busy++;queue.shift()()}},slot=()=>new Promise(r=>{queue.push(r);next()}),done=()=>{busy--;next()};
+for(const f of want)if(f.s)mine[f.u]=gate.then(slot).then(()=>get(f)).finally(done);
 for(const k in mine)mine[k].catch(()=>{});
 window.fetch=(a,o)=>{let u;try{u=new URL(a.url||a,location.href)}catch(e){return F(a,o)}const m=u.origin===location.origin&&mine[u.pathname];if(!m)return F(a,o);delete mine[u.pathname];return m.then(b=>new Response(b,{headers:{'content-type':'application/octet-stream','content-length':b.size}}),()=>F(a,o))};
 L.wait(gate);L.wait(new Promise(r=>addEventListener('load',()=>r(D.fonts&&D.fonts.ready),{once:true})));
@@ -158,7 +161,7 @@ function leave(){clearInterval(I);open=true;H.classList.remove('ld-on');go();if(
     <p><a href="/ezforge3d/sculptures.html">Sculptures &amp; displays</a><a href="/ezforge3d/filament.html">Filament &amp; equipment</a><a href="/ezforge3d/toys.html">Toys &amp; retail</a><a href="/ezforge3d/wholesale.html">Packaged toys &amp; wholesale</a><a href="/ezforge3d/engineering.html">Engineering &amp; industrial</a><a aria-current="page" href="/ezforge3d/custom.html">Custom design &amp; printing</a></p>
     <p><a href="/ezforge3d/about.html">About us</a><a href="/ezforge3d/businesses.html">Our businesses</a><a href="/ezforge3d/portfolio.html">Projects</a><a href="/ezforge3d/retail.html">Retail locations</a><a href="/ezforge3d/shop.html">Shop</a><a href="/ezforge3d/partnership.html">Business partnership</a></p>
   </div>
-  <p class="legal"><span>© 2026 Ezforge 3D (M) Sdn. Bhd. 202501050431 (1651839-K)</span><a class="credit" href="https://wa.me/60182605389"><b>Web design by Zamson</b> <span>+60 18-260 5389</span></a></p>
+  <p class="legal"><span>© 2026 Ezforge 3D (M) Sdn. Bhd. 202501050431 (1651839-K)</span><a class="credit" href="https://wa.me/60182605389"><b>Web design service</b> <span>+60 18-260 5389 (Zamson)</span></a></p>
 </footer>
 
 </body>
